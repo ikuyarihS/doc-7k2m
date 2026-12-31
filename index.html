@@ -10,7 +10,7 @@ input{border:1px solid #6f8499;background:#fff;color:inherit;margin-top:6px}inpu
 <button id="b">Mở</button><progress id="g" max="100" value="0" hidden aria-label="Đang tải"></progress><p id="m" role="status">Dung lượng tải khoảng 11 MB.</p></form>
 <script>
 (()=>{const $=i=>document.getElementById(i),say=t=>$('m').textContent=t,K='doc-key';let buf;
-async function load(){if(buf)return buf;const r=await fetch('d.bin');if(!r.ok)throw Error('net');const n=11019344,o=new Uint8Array(n),rd=r.body.getReader();let a=0;$('g').hidden=false;for(;;){const x=await rd.read();if(x.done)break;o.set(x.value,a);a+=x.value.length;$('g').value=a/n*100}if(a!==n)throw Error('net');return buf=o}
+async function load(){if(buf)return buf;const r=await fetch('d.bin');if(!r.ok)throw Error('net');const n=11019335,o=new Uint8Array(n),rd=r.body.getReader();let a=0;$('g').hidden=false;for(;;){const x=await rd.read();if(x.done)break;o.set(x.value,a);a+=x.value.length;$('g').value=a/n*100}if(a!==n)throw Error('net');return buf=o}
 async function open_(pw,auto){$('b').disabled=true;let h;try{say('Đang tải...');const d=await load();say('Đang mở...');
 const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
 const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d.slice(0,16),iterations:600000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt']);
